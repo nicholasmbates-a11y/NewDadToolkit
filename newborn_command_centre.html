@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newborn Dad Toolkit</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0f172a;
+      --card: #1e293b;
+      --card-soft: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #93c5fd;
+      --accent-strong: #60a5fa;
+      --accent-2: #bfdbfe;
+      --danger: #fecaca;
+      --danger-strong: #fca5a5;
+      --success: #bbf7d0;
+      --success-strong: #86efac;
+      --warning: #fde68a;
+      --warning-strong: #facc15;
+      --purple: #ddd6fe;
+      --border: rgba(255,255,255,0.13);
+      --shadow: 0 16px 42px rgba(0,0,0,0.26);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #020617 0%, var(--bg) 42%, var(--bg-2) 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      border-radius: 18px;
+      padding: 15px 16px;
+      min-height: 56px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--accent);
+      color: #082f49;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button.secondary {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.success {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    button.warning {
+      background: var(--warning);
+      color: #422006;
+    }
+
+    button.danger {
+      background: var(--danger);
+      color: #450a0a;
+    }
+
+    button.purple {
+      background: var(--purple);
+      color: #2e1065;
+    }
+
+    button.full {
+      width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 50px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent-strong);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .app {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: 16px;
+      padding-bottom: 106px;
+    }
+
+    header {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 7vw, 2.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.22rem;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      color: var(--accent-2);
+      white-space: nowrap;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.96);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    section,
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    section {
+      margin-top: 14px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .metric-note {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+
+    .tiny {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .notice {
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(147, 197, 253, 0.1);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      color: var(--accent-2);
+      line-height: 1.45;
+    }
+
+    .notice.warning-box {
+      background: rgba(250, 204, 21, 0.1);
+      border-color: rgba(250, 204, 21, 0.32);
+      color: #fef3c7;
+    }
+
+    .notice.danger-box {
+      background: rgba(248, 113, 113, 0.11);
+      border-color: rgba(248, 113, 113, 0.34);
+      color: #fee2e2;
+    }
+
+    .hide {
+      display: none !important;
+    }
+
+    .entry-list {
+      display: grid;
+      gap: 10px;
+      max-height: 380px;
+      overflow: auto;
+    }
+
+    .entry {
+      display: grid;
+      gap: 5px;
+      padding: 12px;
+      border-radius: 17px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid var(--border);
+    }
+
+    .entry-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 850;
+    }
+
+    .entry-body {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.38;
+    }
+
+    .handover-output,
+    .summary-box {
+      white-space: pre-wrap;
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 96px;
+    }
+
+    .check-card {
+      display: grid;
+      gap: 8px;
+      align-items: start;
+      width: 100%;
+      text-align: left;
+      min-height: 78px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .check-card.done {
+      background: rgba(187, 247, 208, 0.12);
+      border-color: rgba(187, 247, 208, 0.36);
+    }
+
+    .check-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 1rem;
+    }
+
+    .check-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 550;
+      line-height: 1.35;
+    }
+
+    .tick {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      flex: 0 0 auto;
+    }
+
+    .done .tick {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .fixed-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .fixed-nav-inner {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .nav-button {
+      min-height: 52px;
+      padding: 8px 6px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      font-size: 0.78rem;
+      display: grid;
+      gap: 2px;
+      place-items: center;
+    }
+
+    .nav-button span:first-child {
+      font-size: 1.14rem;
+      line-height: 1;
+    }
+
+    .nav-button.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: transparent;
+    }
+
+    .split-line {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .quick-actions button {
+      min-height: 50px;
+      padding: 10px 8px;
+      border-radius: 15px;
+      font-size: 0.88rem;
+    }
+
+    .baby-name-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 560px) {
+      .top-line {
+        display: grid;
+        gap: 8px;
+      }
+
+      .pill {
+        width: fit-content;
+      }
+
+      .grid-2,
+      .grid-3,
+      .button-grid,
+      .quick-actions,
+      .baby-name-row {
+        grid-template-columns: 1fr;
+      }
+
+      .fixed-nav-inner {
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="top-line">
+        <div>
+          <h1 id="appTitle">Newborn Dad Toolkit</h1>
+          <p class="subtitle">A simple offline helper for feeds, nappies, sleep, 3am checks and parent handovers.</p>
+        </div>
+        <div class="pill" id="todayLabel">Today</div>
+      </div>
+      <div class="notice">
+        Saved only on this device using localStorage. This tool is a memory aid, not medical advice.
+      </div>
+    </header>
+
+    <!-- PAGE 1: TRACKER -->
+    <div class="page active" id="page-tracker">
+      <section class="grid grid-2" aria-label="Dashboard">
+        <div class="card">
+          <div class="metric-label">Last feed</div>
+          <div class="metric-value" id="lastFeed">—</div>
+          <div class="metric-note" id="lastFeedNote">No feed logged yet</div>
+        </div>
+        <div class="card">
+          <div class="metric-label">Last nappy</div>
+          <div class="metric-value" id="lastNappy">—</div>
+          <div class="metric-note" id="lastNappyNote">No nappy logged yet</div>
+        </div>
+        <div class="card">
+          <div class="metric-label">Sleep</div>
+          <div class="metric-value" id="sleepStatus">—</div>
+          <div class="metric-note" id="sleepNote">No sleep logged yet</div>
+        </div>
+        <div class="card">
+          <div class="metric-label">Today’s totals</div>
+          <div class="metric-value" id="todayTotals">—</div>
+          <div class="metric-note" id="todaySleepTotal">Sleep: —</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Quick log</h2>
+        <div class="button-grid">
+          <button onclick="showPanel('feedPanel')">Log feed</button>
+          <button class="success" onclick="showPanel('nappyPanel')">Log nappy</button>
+          <button class="warning" onclick="toggleSleep()" id="sleepButton">Start sleep</button>
+          <button class="purple" onclick="showPanel('notePanel')">Add note</button>
+        </div>
+      </section>
+
+      <section class="card hide" id="feedPanel">
+        <h2>Log feed</h2>
+        <div class="form-grid">
+          <div class="grid grid-2">
+            <label>Type
+              <select id="feedType">
+                <option>Breast</option>
+                <option>Bottle</option>
+                <option>Expressed milk</option>
+                <option>Formula</option>
+              </select>
+            </label>
+            <label>Amount / duration
+              <input id="feedAmount" placeholder="e.g. 90ml or 20 mins" />
+            </label>
+          </div>
+          <label>Side / details
+            <input id="feedSide" placeholder="e.g. left, right, both, paced bottle" />
+          </label>
+          <label>Notes
+            <textarea id="feedNotes" placeholder="Windy, sleepy, settled well, etc."></textarea>
+          </label>
+          <button onclick="addFeed()">Save feed</button>
+          <button class="secondary" onclick="hidePanels()">Cancel</button>
+        </div>
+      </section>
+
+      <section class="card hide" id="nappyPanel">
+        <h2>Log nappy</h2>
+        <div class="form-grid">
+          <div class="grid grid-2">
+            <label>Type
+              <select id="nappyType">
+                <option>Wet</option>
+                <option>Dirty</option>
+                <option>Wet and dirty</option>
+              </select>
+            </label>
+            <label>Colour / consistency
+              <input id="nappyDetails" placeholder="Optional" />
+            </label>
+          </div>
+          <label>Notes
+            <textarea id="nappyNotes" placeholder="Optional notes"></textarea>
+          </label>
+          <button onclick="addNappy()">Save nappy</button>
+          <button class="secondary" onclick="hidePanels()">Cancel</button>
+        </div>
+      </section>
+
+      <section class="card hide" id="notePanel">
+        <h2>Add note</h2>
+        <div class="form-grid">
+          <label>Note
+            <textarea id="generalNote" placeholder="Medicine, appointment question, mood, visitor, etc."></textarea>
+          </label>
+          <button onclick="addNote()">Save note</button>
+          <button class="secondary" onclick="hidePanels()">Cancel</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recent entries</h2>
+        <div class="entry-list" id="recentList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Data tools</h2>
+        <div class="quick-actions">
+          <button class="secondary" onclick="undoLast()">Undo latest</button>
+          <button class="secondary" onclick="exportCSV()">Export CSV</button>
+          <button class="danger" onclick="clearData()">Clear data</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 2: 3AM TROUBLESHOOTER -->
+    <div class="page" id="page-troubleshooter">
+      <section class="card">
+        <h2>3am Baby Troubleshooter</h2>
+        <p class="tiny">A calm, non-medical checklist for common newborn needs. It does not diagnose illness.</p>
+      </section>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <div class="metric-label">Last feed</div>
+          <div class="metric-value" id="tsFeed">—</div>
+          <div class="metric-note" id="tsFeedNote">No feed logged yet</div>
+        </div>
+        <div class="card">
+          <div class="metric-label">Last nappy</div>
+          <div class="metric-value" id="tsNappy">—</div>
+          <div class="metric-note" id="tsNappyNote">No nappy logged yet</div>
+        </div>
+        <div class="card">
+          <div class="metric-label">Sleep status</div>
+          <div class="metric-value" id="tsSleep">—</div>
+          <div class="metric-note" id="tsSleepNote">No sleep logged yet</div>
+        </div>
+        <div class="card">
+          <div class="metric-label">Current thought</div>
+          <div class="metric-value" id="tsSuggestion">Start checks</div>
+          <div class="metric-note">Use the cards below and trust your judgement.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Work through these</h2>
+        <div class="grid" id="checklist">
+          <button class="check-card" data-check="hungry" onclick="toggleCheck(this)">
+            <span class="check-title">Hungry? <span class="tick">✓</span></span>
+            <span class="check-note">Check when the last feed was and look for rooting, sucking hands or fussing.</span>
+          </button>
+          <button class="check-card" data-check="nappy" onclick="toggleCheck(this)">
+            <span class="check-title">Nappy? <span class="tick">✓</span></span>
+            <span class="check-note">A wet or dirty nappy can be enough to stop them settling.</span>
+          </button>
+          <button class="check-card" data-check="wind" onclick="toggleCheck(this)">
+            <span class="check-title">Wind? <span class="tick">✓</span></span>
+            <span class="check-note">Try winding, upright cuddles, bicycle legs or a gentle change of position.</span>
+          </button>
+          <button class="check-card" data-check="temperature" onclick="toggleCheck(this)">
+            <span class="check-title">Too hot or cold? <span class="tick">✓</span></span>
+            <span class="check-note">Check their chest/back rather than only hands or feet. Adjust layers if needed.</span>
+          </button>
+          <button class="check-card" data-check="tired" onclick="toggleCheck(this)">
+            <span class="check-title">Tired? <span class="tick">✓</span></span>
+            <span class="check-note">Look for yawning, staring away, clenched fists, fussing or difficulty settling.</span>
+          </button>
+          <button class="check-card" data-check="overstimulated" onclick="toggleCheck(this)">
+            <span class="check-title">Overstimulated? <span class="tick">✓</span></span>
+            <span class="check-note">Dim lights, reduce noise, avoid too much handling, and try a calmer environment.</span>
+          </button>
+          <button class="check-card" data-check="comfort" onclick="toggleCheck(this)">
+            <span class="check-title">Need comfort? <span class="tick">✓</span></span>
+            <span class="check-note">Sometimes they just need closeness, rocking, a cuddle, or a steady familiar voice.</span>
+          </button>
+        </div>
+        <div style="height: 10px"></div>
+        <button class="secondary full" onclick="resetTroubleshooter()">Reset checklist</button>
+      </section>
+
+      <section class="card">
+        <h2>Suggested next step</h2>
+        <div class="summary-box" id="troubleshooterOutput">Tap each card as you check it. This page will build a simple summary for you.</div>
+      </section>
+
+      <section class="notice danger-box">
+        <h3>When to seek help</h3>
+        <p>This tool must not be used to decide whether your baby is medically well or unwell. If you are worried, seek professional advice from your midwife, health visitor, GP, NHS 111, or 999 in an emergency. Trust your instincts.</p>
+      </section>
+    </div>
+
+    <!-- PAGE 3: HANDOVER -->
+    <div class="page" id="page-handover">
+      <section class="card">
+        <h2>Dad Shift Handover</h2>
+        <p class="tiny">Use this before swapping shifts. It can automatically pull in the latest feed, nappy and sleep entries.</p>
+      </section>
+
+      <section class="card">
+        <h2>Handover details</h2>
+        <div class="form-grid">
+          <label>Baby mood
+            <select id="handoverMood">
+              <option value="">Select one if useful</option>
+              <option>Settled</option>
+              <option>Sleepy</option>
+              <option>Hungry</option>
+              <option>Windy</option>
+              <option>Fussy</option>
+              <option>Wide awake</option>
+              <option>Needs comfort</option>
+            </select>
+          </label>
+          <label>Things tried
+            <textarea id="thingsTried" placeholder="e.g. changed nappy, winded, cuddle, dimmed lights, fed..."></textarea>
+          </label>
+          <label>Next likely need
+            <textarea id="nextNeed" placeholder="e.g. likely feed around 04:30, nappy check, try settling..."></textarea>
+          </label>
+          <label>Extra note for partner
+            <textarea id="partnerNote" placeholder="Anything useful, reassuring, or practical."></textarea>
+          </label>
+          <button onclick="saveHandoverInputs()">Save handover notes</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Copyable handover</h2>
+        <div class="handover-output" id="handoverText">No handover available yet.</div>
+        <div style="height: 10px"></div>
+        <div class="quick-actions">
+          <button class="secondary" onclick="copyHandover()">Copy</button>
+          <button class="secondary" onclick="refreshHandover()">Refresh</button>
+          <button class="danger" onclick="clearHandoverInputs()">Clear notes</button>
+        </div>
+      </section>
+
+      <section class="notice warning-box">
+        <p>Tip: keep handovers factual and kind. At 3am, “what happened last?” is often more useful than a perfect explanation.</p>
+      </section>
+    </div>
+
+    <!-- PAGE 4: SETTINGS / CHECKLIST -->
+    <div class="page" id="page-settings">
+      <section class="card">
+        <h2>Settings & extras</h2>
+        <div class="form-grid">
+          <div class="baby-name-row">
+            <label>Baby name / nickname
+              <input id="babyName" placeholder="Optional" />
+            </label>
+            <button onclick="saveBabyName()">Save</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Baby bag checklist</h2>
+        <div class="grid" id="bagChecklist">
+          <button class="check-card" data-bag="nappies" onclick="toggleBagItem(this)">
+            <span class="check-title">Nappies <span class="tick">✓</span></span>
+            <span class="check-note">Enough for the time out, plus extras.</span>
+          </button>
+          <button class="check-card" data-bag="wipes" onclick="toggleBagItem(this)">
+            <span class="check-title">Wipes / cotton wool <span class="tick">✓</span></span>
+            <span class="check-note">Pack whatever you use at home.</span>
+          </button>
+          <button class="check-card" data-bag="clothes" onclick="toggleBagItem(this)">
+            <span class="check-title">Spare clothes <span class="tick">✓</span></span>
+            <span class="check-note">For baby, and ideally a spare top for you.</span>
+          </button>
+          <button class="check-card" data-bag="muslin" onclick="toggleBagItem(this)">
+            <span class="check-title">Muslin / bib <span class="tick">✓</span></span>
+            <span class="check-note">Usually useful sooner than expected.</span>
+          </button>
+          <button class="check-card" data-bag="feed" onclick="toggleBagItem(this)">
+            <span class="check-title">Feed items <span class="tick">✓</span></span>
+            <span class="check-note">Bottles, expressed milk, formula, cover, or whatever you need.</span>
+          </button>
+          <button class="check-card" data-bag="comfort" onclick="toggleBagItem(this)">
+            <span class="check-title">Comfort item <span class="tick">✓</span></span>
+            <span class="check-note">Dummy, blanket, toy or anything you regularly use.</span>
+          </button>
+        </div>
+        <div style="height: 10px"></div>
+        <button class="secondary full" onclick="resetBagChecklist()">Reset baby bag checklist</button>
+      </section>
+
+      <section class="card">
+        <h2>Appointment questions</h2>
+        <div class="form-grid">
+          <label>Add a question
+            <textarea id="questionInput" placeholder="e.g. Is this feeding pattern normal? Should we change anything?"></textarea>
+          </label>
+          <button onclick="addQuestion()">Add question</button>
+        </div>
+        <div style="height: 12px"></div>
+        <div class="entry-list" id="questionList"></div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="fixed-nav" aria-label="App navigation">
+    <div class="fixed-nav-inner">
+      <button class="nav-button active" id="nav-tracker" onclick="showPage('tracker')"><span>📋</span><span>Tracker</span></button>
+      <button class="nav-button" id="nav-troubleshooter" onclick="showPage('troubleshooter')"><span>🌙</span><span>3am</span></button>
+      <button class="nav-button" id="nav-handover" onclick="showPage('handover')"><span>🤝</span><span>Handover</span></button>
+      <button class="nav-button" id="nav-settings" onclick="showPage('settings')"><span>🎒</span><span>Extras</span></button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "newbornDadToolkitV2";
+
+    const defaultState = {
+      babyName: "",
+      events: [],
+      currentSleep: null,
+      troubleshooterChecks: {},
+      bagChecks: {},
+      handover: {
+        mood: "",
+        thingsTried: "",
+        nextNeed: "",
+        partnerNote: ""
+      },
+      questions: []
+    };
+
+    let state = loadState();
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return saved ? mergeDefaults(clone(defaultState), saved) : clone(defaultState);
+      } catch {
+        return clone(defaultState);
+      }
+    }
+
+    function mergeDefaults(base, saved) {
+      for (const key in saved) {
+        if (saved[key] && typeof saved[key] === "object" && !Array.isArray(saved[key]) && base[key]) {
+          base[key] = mergeDefaults(base[key], saved[key]);
+        } else {
+          base[key] = saved[key];
+        }
+      }
+      return base;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function nowISO() {
+      return new Date().toISOString();
+    }
+
+    function makeId() {
+      return window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random());
+    }
+
+    function value(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function setValue(id, val) {
+      document.getElementById(id).value = val || "";
+    }
+
+    function clearInputs(...ids) {
+      ids.forEach(id => setValue(id, ""));
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showPage(pageName) {
+      ["tracker", "troubleshooter", "handover", "settings"].forEach(name => {
+        document.getElementById(`page-${name}`).classList.toggle("active", name === pageName);
+        document.getElementById(`nav-${name}`).classList.toggle("active", name === pageName);
+      });
+      hidePanels();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function showPanel(id) {
+      hidePanels();
+      document.getElementById(id).classList.remove("hide");
+      setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    }
+
+    function hidePanels() {
+      ["feedPanel", "nappyPanel", "notePanel"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hide");
+      });
+    }
+
+    function addEvent(type, data) {
+      state.events.unshift({
+        id: makeId(),
+        type,
+        timestamp: nowISO(),
+        data
+      });
+      saveState();
+      hidePanels();
+    }
+
+    function addFeed() {
+      addEvent("Feed", {
+        feedType: value("feedType"),
+        amount: value("feedAmount"),
+        side: value("feedSide"),
+        notes: value("feedNotes")
+      });
+      clearInputs("feedAmount", "feedSide", "feedNotes");
+    }
+
+    function addNappy() {
+      addEvent("Nappy", {
+        nappyType: value("nappyType"),
+        details: value("nappyDetails"),
+        notes: value("nappyNotes")
+      });
+      clearInputs("nappyDetails", "nappyNotes");
+    }
+
+    function addNote() {
+      const note = value("generalNote");
+      if (!note) return alert("Add a note first.");
+      addEvent("Note", { note });
+      clearInputs("generalNote");
+    }
+
+    function toggleSleep() {
+      if (!state.currentSleep) {
+        state.currentSleep = nowISO();
+      } else {
+        const start = state.currentSleep;
+        const end = nowISO();
+        const minutes = Math.max(0, Math.round((new Date(end) - new Date(start)) / 60000));
+        state.events.unshift({
+          id: makeId(),
+          type: "Sleep",
+          timestamp: end,
+          data: { start, end, minutes }
+        });
+        state.currentSleep = null;
+      }
+      saveState();
+    }
+
+    function formatTime(iso) {
+      if (!iso) return "—";
+      return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return "—";
+      return new Date(iso).toLocaleString([], {
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        day: "2-digit",
+        month: "short"
+      });
+    }
+
+    function ageText(iso) {
+      if (!iso) return "";
+      const diffMins = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+      if (diffMins < 1) return "just now";
+      if (diffMins < 60) return `${diffMins} min ago`;
+      const h = Math.floor(diffMins / 60);
+      const m = diffMins % 60;
+      if (h < 24) return `${h}h ${m}m ago`;
+      const d = Math.floor(h / 24);
+      return `${d}d ago`;
+    }
+
+    function formatDuration(mins) {
+      if (mins === null || mins === undefined || Number.isNaN(mins)) return "—";
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m}m`;
+      return `${h}h ${m}m`;
+    }
+
+    function todayEvents() {
+      const today = new Date().toDateString();
+      return state.events.filter(e => new Date(e.timestamp).toDateString() === today);
+    }
+
+    function findLast(type) {
+      return state.events.find(e => e.type === type);
+    }
+
+    function describeEvent(e) {
+      if (!e) return "";
+      if (e.type === "Feed") {
+        return [e.data.feedType, e.data.amount, e.data.side, e.data.notes].filter(Boolean).join(" · ");
+      }
+      if (e.type === "Nappy") {
+        return [e.data.nappyType, e.data.details, e.data.notes].filter(Boolean).join(" · ");
+      }
+      if (e.type === "Sleep") {
+        return `${formatTime(e.data.start)}–${formatTime(e.data.end)} · ${formatDuration(e.data.minutes)}`;
+      }
+      if (e.type === "Note") {
+        return e.data.note;
+      }
+      return "";
+    }
+
+    function saveBabyName() {
+      state.babyName = value("babyName");
+      saveState();
+    }
+
+    function renderTitle() {
+      const name = state.babyName ? `${state.babyName}'s Toolkit` : "Newborn Dad Toolkit";
+      document.getElementById("appTitle").textContent = name;
+      setValue("babyName", state.babyName);
+    }
+
+    function renderDashboard() {
+      const lastFeed = findLast("Feed");
+      const lastNappy = findLast("Nappy");
+      const lastSleep = findLast("Sleep");
+      const today = todayEvents();
+
+      document.getElementById("todayLabel").textContent = new Date().toLocaleDateString([], {
+        weekday: "long",
+        day: "numeric",
+        month: "short"
+      });
+
+      document.getElementById("lastFeed").textContent = lastFeed ? formatTime(lastFeed.timestamp) : "—";
+      document.getElementById("lastFeedNote").textContent = lastFeed
+        ? `${lastFeed.data.feedType}${lastFeed.data.amount ? ", " + lastFeed.data.amount : ""} · ${ageText(lastFeed.timestamp)}`
+        : "No feed logged yet";
+
+      document.getElementById("lastNappy").textContent = lastNappy ? formatTime(lastNappy.timestamp) : "—";
+      document.getElementById("lastNappyNote").textContent = lastNappy
+        ? `${lastNappy.data.nappyType}${lastNappy.data.details ? ", " + lastNappy.data.details : ""} · ${ageText(lastNappy.timestamp)}`
+        : "No nappy logged yet";
+
+      if (state.currentSleep) {
+        document.getElementById("sleepStatus").textContent = "Sleeping now";
+        document.getElementById("sleepNote").textContent = `Started ${formatTime(state.currentSleep)} · ${ageText(state.currentSleep)}`;
+        document.getElementById("sleepButton").textContent = "End sleep";
+      } else {
+        document.getElementById("sleepStatus").textContent = lastSleep ? formatDuration(lastSleep.data.minutes) : "—";
+        document.getElementById("sleepNote").textContent = lastSleep
+          ? `Ended ${formatTime(lastSleep.data.end)} · ${ageText(lastSleep.data.end)}`
+          : "No sleep logged yet";
+        document.getElementById("sleepButton").textContent = "Start sleep";
+      }
+
+      const feedCount = today.filter(e => e.type === "Feed").length;
+      const nappyCount = today.filter(e => e.type === "Nappy").length;
+      const sleepMins = today.filter(e => e.type === "Sleep").reduce((sum, e) => sum + (e.data.minutes || 0), 0);
+      document.getElementById("todayTotals").textContent = `${feedCount} feeds · ${nappyCount} nappies`;
+      document.getElementById("todaySleepTotal").textContent = `Sleep: ${formatDuration(sleepMins)}`;
+    }
+
+    function renderRecent() {
+      const list = document.getElementById("recentList");
+      const recent = state.events.slice(0, 30);
+      if (!recent.length) {
+        list.innerHTML = `<div class="tiny">No entries yet. Use the quick log buttons above.</div>`;
+        return;
+      }
+
+      list.innerHTML = recent.map(e => `
+        <article class="entry">
+          <div class="entry-title">
+            <span>${escapeHTML(e.type)}</span>
+            <span>${formatDateTime(e.timestamp)}</span>
+          </div>
+          <div class="entry-body">${escapeHTML(describeEvent(e))}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderTroubleshooter() {
+      const lastFeed = findLast("Feed");
+      const lastNappy = findLast("Nappy");
+      const lastSleep = findLast("Sleep");
+
+      document.getElementById("tsFeed").textContent = lastFeed ? formatTime(lastFeed.timestamp) : "—";
+      document.getElementById("tsFeedNote").textContent = lastFeed ? `${ageText(lastFeed.timestamp)} · ${describeEvent(lastFeed)}` : "No feed logged yet";
+
+      document.getElementById("tsNappy").textContent = lastNappy ? formatTime(lastNappy.timestamp) : "—";
+      document.getElementById("tsNappyNote").textContent = lastNappy ? `${ageText(lastNappy.timestamp)} · ${describeEvent(lastNappy)}` : "No nappy logged yet";
+
+      if (state.currentSleep) {
+        document.getElementById("tsSleep").textContent = "Sleeping now";
+        document.getElementById("tsSleepNote").textContent = `Started ${formatTime(state.currentSleep)} · ${ageText(state.currentSleep)}`;
+      } else {
+        document.getElementById("tsSleep").textContent = lastSleep ? formatDuration(lastSleep.data.minutes) : "—";
+        document.getElementById("tsSleepNote").textContent = lastSleep ? `Ended ${formatTime(lastSleep.data.end)} · ${ageText(lastSleep.data.end)}` : "No sleep logged yet";
+      }
+
+      document.querySelectorAll("#checklist .check-card").forEach(card => {
+        const key = card.dataset.check;
+        card.classList.toggle("done", !!state.troubleshooterChecks[key]);
+      });
+
+      const suggestion = suggestNext(lastFeed, lastNappy);
+      document.getElementById("tsSuggestion").textContent = suggestion.short;
+
+      const checked = Object.entries(state.troubleshooterChecks).filter(([, done]) => done).map(([key]) => key);
+      const checkedText = checked.length ? checked.join(", ") : "nothing checked yet";
+      document.getElementById("troubleshooterOutput").textContent = [
+        `Checked so far: ${checkedText}.`,
+        `Possible next step: ${suggestion.long}`,
+        "",
+        "If your instinct says something is wrong, stop using this checklist and seek professional medical help."
+      ].join(String.fromCharCode(10));
+    }
+
+    function suggestNext(lastFeed, lastNappy) {
+      if (lastFeed) {
+        const minsSinceFeed = Math.round((Date.now() - new Date(lastFeed.timestamp)) / 60000);
+        if (minsSinceFeed >= 150) {
+          return {
+            short: "Feed check",
+            long: "A feed may be worth considering, depending on your baby’s usual pattern."
+          };
+        }
+      }
+
+      if (lastNappy) {
+        const minsSinceNappy = Math.round((Date.now() - new Date(lastNappy.timestamp)) / 60000);
+        if (minsSinceNappy >= 120) {
+          return {
+            short: "Nappy check",
+            long: "A nappy check may be a good next simple step."
+          };
+        }
+      }
+
+      if (!lastFeed && !lastNappy) {
+        return {
+          short: "Start basics",
+          long: "Start with feed, nappy, wind, temperature and comfort checks."
+        };
+      }
+
+      return {
+        short: "Comfort / wind",
+        long: "If feed and nappy seem fine, try wind, comfort, lower stimulation and a calm settling routine."
+      };
+    }
+
+    function toggleCheck(card) {
+      const key = card.dataset.check;
+      state.troubleshooterChecks[key] = !state.troubleshooterChecks[key];
+      saveState();
+    }
+
+    function resetTroubleshooter() {
+      state.troubleshooterChecks = {};
+      saveState();
+    }
+
+    function saveHandoverInputs() {
+      state.handover = {
+        mood: value("handoverMood"),
+        thingsTried: value("thingsTried"),
+        nextNeed: value("nextNeed"),
+        partnerNote: value("partnerNote")
+      };
+      saveState();
+    }
+
+    function clearHandoverInputs() {
+      if (!confirm("Clear handover notes? This will not delete feed, nappy or sleep logs.")) return;
+      state.handover = clone(defaultState.handover);
+      setValue("handoverMood", "");
+      clearInputs("thingsTried", "nextNeed", "partnerNote");
+      saveState();
+    }
+
+    function refreshHandover() {
+      saveHandoverInputs();
+      renderHandover();
+    }
+
+    function renderHandoverInputs() {
+      setValue("handoverMood", state.handover.mood);
+      setValue("thingsTried", state.handover.thingsTried);
+      setValue("nextNeed", state.handover.nextNeed);
+      setValue("partnerNote", state.handover.partnerNote);
+    }
+
+    function lineBreak() {
+      return String.fromCharCode(10);
+    }
+
+    function renderHandover() {
+      const lastFeed = findLast("Feed");
+      const lastNappy = findLast("Nappy");
+      const lastSleep = findLast("Sleep");
+      const lastNote = findLast("Note");
+      const baby = state.babyName || "Baby";
+      const lines = [`${baby} handover:`];
+
+      lines.push(lastFeed
+        ? `Last feed: ${formatTime(lastFeed.timestamp)} (${ageText(lastFeed.timestamp)}) — ${describeEvent(lastFeed)}.`
+        : "Last feed: not logged.");
+
+      lines.push(lastNappy
+        ? `Last nappy: ${formatTime(lastNappy.timestamp)} (${ageText(lastNappy.timestamp)}) — ${describeEvent(lastNappy)}.`
+        : "Last nappy: not logged.");
+
+      lines.push(state.currentSleep
+        ? `Sleep: currently asleep since ${formatTime(state.currentSleep)} (${ageText(state.currentSleep)}).`
+        : lastSleep ? `Last sleep: ${describeEvent(lastSleep)}.` : "Sleep: not logged.");
+
+      if (state.handover.mood) lines.push(`Mood: ${state.handover.mood}.`);
+      if (state.handover.thingsTried) lines.push(`Things tried: ${state.handover.thingsTried}.`);
+      if (state.handover.nextNeed) lines.push(`Next likely need: ${state.handover.nextNeed}.`);
+      if (lastNote) lines.push(`Latest log note: ${describeEvent(lastNote)}.`);
+      if (state.handover.partnerNote) lines.push(`Extra note: ${state.handover.partnerNote}.`);
+
+      const suggestion = suggestNext(lastFeed, lastNappy);
+      if (!state.handover.nextNeed) lines.push(`Suggested next check: ${suggestion.long}`);
+
+      document.getElementById("handoverText").textContent = lines.join(lineBreak());
+    }
+
+    async function copyHandover() {
+      saveHandoverInputs();
+      renderHandover();
+      const text = document.getElementById("handoverText").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("Handover copied.");
+      } catch {
+        alert("Could not copy automatically. Press and hold the handover text to copy it.");
+      }
+    }
+
+    function toggleBagItem(card) {
+      const key = card.dataset.bag;
+      state.bagChecks[key] = !state.bagChecks[key];
+      saveState();
+    }
+
+    function resetBagChecklist() {
+      state.bagChecks = {};
+      saveState();
+    }
+
+    function renderBagChecklist() {
+      document.querySelectorAll("#bagChecklist .check-card").forEach(card => {
+        const key = card.dataset.bag;
+        card.classList.toggle("done", !!state.bagChecks[key]);
+      });
+    }
+
+    function addQuestion() {
+      const text = value("questionInput");
+      if (!text) {
+        alert("Add a question first.");
+        return;
+      }
+
+      state.questions.unshift({
+        id: makeId(),
+        text,
+        done: false,
+        created: nowISO()
+      });
+
+      clearInputs("questionInput");
+      saveState();
+    }
+
+    function toggleQuestion(id) {
+      const question = state.questions.find(q => q.id === id);
+      if (question) {
+        question.done = !question.done;
+        saveState();
+      }
+    }
+
+    function deleteQuestion(id) {
+      state.questions = state.questions.filter(q => q.id !== id);
+      saveState();
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("questionList");
+      if (!state.questions.length) {
+        list.innerHTML = `<div class="tiny">No appointment questions yet.</div>`;
+        return;
+      }
+
+      list.innerHTML = state.questions.map(q => {
+        const style = q.done ? ` style="text-decoration: line-through;"` : "";
+        const status = q.done ? "Answered" : "Question";
+        const action = q.done ? "Mark open" : "Mark answered";
+        return `
+          <article class="entry">
+            <div class="entry-title">
+              <span>${status}</span>
+              <span>${formatDateTime(q.created)}</span>
+            </div>
+            <div class="entry-body"${style}>${escapeHTML(q.text)}</div>
+            <div class="quick-actions">
+              <button class="secondary" onclick="toggleQuestion('${q.id}')">${action}</button>
+              <button class="danger" onclick="deleteQuestion('${q.id}')">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function undoLast() {
+      if (!state.events.length) {
+        alert("No entries to undo.");
+        return;
+      }
+
+      const latest = state.events[0];
+      if (!confirm(`Undo latest entry: ${latest.type}?`)) return;
+      state.events.shift();
+      saveState();
+    }
+
+    function clearData() {
+      if (!confirm("Clear all saved data on this device? This includes logs, handover notes, checklist items and questions.")) return;
+      state = clone(defaultState);
+      localStorage.removeItem(STORAGE_KEY);
+      renderHandoverInputs();
+      saveState();
+    }
+
+    function exportCSV() {
+      if (!state.events.length) {
+        alert("No feed, nappy, sleep or note data to export.");
+        return;
+      }
+
+      const rows = [["timestamp", "type", "details"]];
+      state.events.slice().reverse().forEach(e => {
+        rows.push([e.timestamp, e.type, describeEvent(e)]);
+      });
+
+      const csv = rows
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join(lineBreak());
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `newborn-log-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function render() {
+      renderTitle();
+      renderDashboard();
+      renderRecent();
+      renderTroubleshooter();
+      renderHandoverInputs();
+      renderHandover();
+      renderBagChecklist();
+      renderQuestions();
+    }
+
+    renderHandoverInputs();
+    render();
+    setInterval(render, 60000);
+  </script>
+</body>
+</html>
